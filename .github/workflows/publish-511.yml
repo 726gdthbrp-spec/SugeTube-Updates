@@ -1,0 +1,18 @@
+name: Publish approved Android 5.1.1
+on:
+  push:
+    branches: [publish-android-511]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "27c3fe994fc9840137abf084eb4488dc53a980201daf7c429708838f3f9dbdd5  SugeTube-5.1.1-arm64-v8a.apk" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create android-v5.1.1 SugeTube-5.1.1-arm64-v8a.apk SHA256SUMS.txt -R 726gdthbrp-spec/SugeTube-Updates --title "SugeTube 5.1.1 Renaissance · Android" --notes "Android 11 and newer, ARM64. Reduced memory use and fixed playback, download queue handling and library restoration. Physical device testing pending." --latest
